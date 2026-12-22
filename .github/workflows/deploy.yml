@@ -7,11 +7,18 @@ on:
 
 name: Deploy
 
+stages:
+  - tag
+  - document
+  - dockerise
+  - deploy
+
 env:
   PYVERSION: 3.14
 
 jobs:
   tag:
+    stage: tag
     runs-on: ubuntu-latest
     container:
       image: docker.io/jsleight1/lgbfscotland:latest
@@ -26,6 +33,7 @@ jobs:
           git tag "v$VERSION"
           git push origin "v$VERSION"
   document:
+    stage: document
     runs-on: ubuntu-latest
     container:
       image: docker.io/jsleight1/lgbfscotland:latest
@@ -47,6 +55,7 @@ jobs:
           branch: gh-pages
           folder: site
   dockerise:
+    stage: dockerise
     runs-on: ubuntu-latest
     permissions: read-all
     env:
@@ -62,10 +71,6 @@ jobs:
       run: |
         version=$(grep version pyproject.toml | grep -o "[0-9.]\+")
         echo "packageVersion=${version}" >> $GITHUB_ENV
-      shell: bash {0}
-    - name: Get current date
-      run: |
-        echo "DATE=`date +%Y%m%d`" >> $GITHUB_ENV
       shell: bash {0}
     - name: Set up QEMU
       uses: docker/setup-qemu-action@v3
@@ -83,6 +88,7 @@ jobs:
           ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:development
           ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest
   deploy:
+    stage: deploy
     runs-on: ubuntu-latest
     environment: production
     permissions:
