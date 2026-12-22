@@ -2,7 +2,7 @@
 
 ## 1.0.6
 
-* Automate deployment of new container app revision.
+* Automate deployment of new Azure Container App revision via GitHub CI `deploy.yml`.
 
 ## 1.0.5
 
