@@ -9,7 +9,6 @@ on:
 name: Deploy
 
 jobs:
-  environment: production
   # tag:
   #   runs-on: ubuntu-latest
   #   container:
@@ -85,6 +84,7 @@ jobs:
   #         ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-${{ env.DATE }}
   deploy:
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       id-token: write
       contents: read
