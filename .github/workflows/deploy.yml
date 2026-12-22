@@ -5,8 +5,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-  pull_request:
-    branches: [12-automate-deployment-and-restart-of-azure-container-app]
 
 name: Deploy
 
@@ -86,6 +84,7 @@ jobs:
   #         ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-${{ env.DATE }}
   deploy:
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       id-token: write
       contents: read
