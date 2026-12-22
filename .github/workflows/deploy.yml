@@ -107,7 +107,7 @@ jobs:
           --name ${{ vars.AZURE_CONTAINER_APP_NAME }} \
           --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
           --image ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest \
-          --revision-suffix p${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest
+          --revision-suffix $(echo "$(p${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest)" | tr '[:upper:]' '[:lower:]' | sed 's/[./]/-/g')
     # - name: Deploy and restart Azure Container App
     #   uses: azure/container-apps-deploy-action@v2
     #   with:
