@@ -1,5 +1,9 @@
 # Change log
 
+## 1.0.6
+
+* Automate deployment of new Azure Container App revision via GitHub CI `deploy.yml`.
+
 ## 1.0.5
 
 * Fixes to various columns in data and metadata csv LGBF download following Autumn 2026 release.
