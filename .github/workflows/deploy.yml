@@ -98,7 +98,6 @@ jobs:
     - name: 'Run az commands'
       run: |
         az account show
-        az group list
     # - name: Deploy and restart Azure Container App
     #   uses: azure/container-apps-deploy-action@v2
     #   with:
