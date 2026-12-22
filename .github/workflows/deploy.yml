@@ -26,6 +26,7 @@ jobs:
           git tag "v$VERSION"
           git push origin "v$VERSION"
   document:
+    needs: tag
     runs-on: ubuntu-latest
     container:
       image: docker.io/jsleight1/lgbfscotland:latest
@@ -47,6 +48,7 @@ jobs:
           branch: gh-pages
           folder: site
   dockerise:
+    needs: document
     runs-on: ubuntu-latest
     permissions: read-all
     env:
