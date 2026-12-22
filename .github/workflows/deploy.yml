@@ -104,12 +104,11 @@ jobs:
     - name: Create new revision of Azure Container App
       run: |
         SAFE_SUFFIX=$(echo "p${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest" | tr '[:upper:]' '[:lower:]' | sed 's/[./]/-/g')
-        echo $SAFE_SUFFIX
-        # az containerapp update \
-        #   --name ${{ vars.AZURE_CONTAINER_APP_NAME }} \
-        #   --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
-        #   --image ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest \
-        #   --revision-suffix $SAFE_SUFFIX
+        az containerapp update \
+          --name ${{ vars.AZURE_CONTAINER_APP_NAME }} \
+          --resource-group ${{ vars.AZURE_RESOURCE_GROUP }} \
+          --image ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest \
+          --revision-suffix $SAFE_SUFFIX
     # - name: Deploy and restart Azure Container App
     #   uses: azure/container-apps-deploy-action@v2
     #   with:
