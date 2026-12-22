@@ -7,18 +7,11 @@ on:
 
 name: Deploy
 
-stages:
-  - tag
-  - document
-  - dockerise
-  - deploy
-
 env:
   PYVERSION: 3.14
 
 jobs:
   tag:
-    stage: tag
     runs-on: ubuntu-latest
     container:
       image: docker.io/jsleight1/lgbfscotland:latest
@@ -33,7 +26,6 @@ jobs:
           git tag "v$VERSION"
           git push origin "v$VERSION"
   document:
-    stage: document
     runs-on: ubuntu-latest
     container:
       image: docker.io/jsleight1/lgbfscotland:latest
@@ -55,7 +47,6 @@ jobs:
           branch: gh-pages
           folder: site
   dockerise:
-    stage: dockerise
     runs-on: ubuntu-latest
     permissions: read-all
     env:
@@ -88,7 +79,7 @@ jobs:
           ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:development
           ${{ vars.DOCKERHUB_USERNAME }}/lgbfscotland:P${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest
   deploy:
-    stage: deploy
+    needs: dockerise
     runs-on: ubuntu-latest
     environment: production
     permissions:
