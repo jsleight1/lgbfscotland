@@ -103,7 +103,7 @@ jobs:
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
     - name: Create new revision of Azure Container App
       run: |
-        SAFE_SUFFIX=$(echo "$(p${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest)" | tr '[:upper:]' '[:lower:]' | sed 's/[./]/-/g')
+        SAFE_SUFFIX=$(echo "p${{ env.PYVERSION }}-v${{ env.packageVersion }}-latest" | tr '[:upper:]' '[:lower:]' | sed 's/[./]/-/g')
         echo $SAFE_SUFFIX
         # az containerapp update \
         #   --name ${{ vars.AZURE_CONTAINER_APP_NAME }} \
